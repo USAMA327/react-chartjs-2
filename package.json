@@ -75,20 +75,20 @@
   },
   "scripts": {
     "clean": "rimraf lib es dist",
-    "build:cjs": "babel src --out-dir lib",
-    "build:es": "cross-env BABEL_ENV=jsnext babel src --out-dir es",
-    "build:umd": "cross-env BABEL_ENV=rollup NODE_ENV=development rollup -c -o dist/react-chartjs-2.js",
-    "build:umd:min": "cross-env BABEL_ENV=rollup NODE_ENV=production rollup -c -o dist/react-chartjs-2.min.js",
-    "build": "npm run clean && npm run build:cjs && npm run build:es && npm run build:umd && npm run build:umd:min",
+    "build:cjs": "node init && babel src --out-dir lib",
+    "build:es": "node init && cross-env BABEL_ENV=jsnext babel src --out-dir es",
+    "build:umd": "node init && cross-env BABEL_ENV=rollup NODE_ENV=development rollup -c -o dist/react-chartjs-2.js",
+    "build:umd:min": "node init && cross-env BABEL_ENV=rollup NODE_ENV=production rollup -c -o dist/react-chartjs-2.min.js",
+    "build": "node init && npm run clean && npm run build:cjs && npm run build:es && npm run build:umd && npm run build:umd:min",
     "examples": "webpack-dev-server --config example/webpack.config.babel.js --progress",
     "examples:clean": "rimraf example/dist",
     "examples:build": "cross-env BABEL_ENV=development NODE_ENV=production webpack --config example/webpack.config.babel.js --progress",
     "examples:deploy": "npm run examples:clean && npm run examples:build && gh-pages -d example/dist",
-    "start": "npm run examples",
+    "start": "node init && npm run examples",
     "lint": "eslint ./; true",
     "test": "mocha test/config/setup.js test/__tests__/**/*",
     "storybook": "start-storybook -p 6006",
-    "build-storybook": "build-storybook"
+    "build-storybook": "node init && build-storybook"
   },
   "keywords": [
     "chart",
